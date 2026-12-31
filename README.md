@@ -1,30 +1,32 @@
 <p align="center"><img src="bilder/symbol.png" width="128" alt="Symbol der App"></p>
 <h1 align="center">Fax für FRITZ!Box</h1>
-<p align="center">Faxe vom Mac verschicken, direkt über die eigene FRITZ!Box.<br>Ohne Faxdienst, ohne Anmeldung bei einem Anbieter, ohne Cloud.</p>
+<p align="center">Faxe vom Mac oder Windows-PC verschicken, direkt über die eigene FRITZ!Box.<br>Ohne Faxdienst, ohne Anmeldung bei einem Anbieter, ohne Cloud.</p>
 
-<p align="center"><a href="https://github.com/xheen908/Fritz-Box-Fax/releases"><b>Download (DMG)</b></a></p>
+<p align="center"><a href="https://github.com/xheen908/Fritz-Box-Fax/releases"><b>Download für Mac und Windows</b></a></p>
 
 ![Hauptfenster mit zwei Dateien und der Vorschau aller Seiten](bilder/hauptfenster.png)
+
+![Hauptfenster unter Windows](bilder/windows.png)
 
 ## Was die App kann
 
 - **Mehrere PDFs und Fotos in einem Fax.** Dateien ins Fenster ziehen, die App setzt sie in die richtige Reihenfolge.
 - **Vorschau aller Seiten**, genau so, wie sie beim Empfänger ankommen. Einzelne Seiten lassen sich abwählen.
-- **Empfänger aus den Mac-Kontakten** oder von Hand. Bei Nummern, die nicht als Fax eingetragen sind, kommt ein Hinweis.
+- **Empfänger von Hand oder aus den eigenen Kontakten.** Am Mac auch aus der Kontakte-App, mit Hinweis bei Nummern, die nicht als Fax eingetragen sind.
 - **Alle Rufnummern der FRITZ!Box** stehen als Absender zur Auswahl.
 - **Sendebericht als PDF** nach jedem Fax, mit Uhrzeit, Ergebnis und allen gesendeten Seiten.
-- **Aus jedem Programm faxen:** Drucken > PDF > „Fax für FRITZ!Box“ (in den Einstellungen einschalten).
+- **Aus jedem Programm faxen (nur Mac):** Drucken > PDF > „Fax für FRITZ!Box“ (in den Einstellungen einschalten).
 - **Schutz vor Versehen:** Rückfrage vor dem Senden, Warnung bei doppelten Faxen und fast schwarzen Seiten. Auslands- und teure Sondernummern sind gesperrt.
 
 ## Voraussetzungen
 
-- Mac mit macOS 14 oder neuer, Apple Silicon oder Intel
-- FRITZ!Box mit eingerichteter Faxfunktion (*Telefonie > Fax*), im selben Netz wie der Mac
+- Mac mit macOS 14 oder neuer (Apple Silicon oder Intel) oder PC mit Windows 10 (Version 2004) oder neuer (64 Bit, x64 oder ARM)
+- FRITZ!Box mit eingerichteter Faxfunktion (*Telefonie > Fax*), im selben Netz wie der Rechner
 - Das Passwort der FRITZ!Box
 
-**Beta:** Entwickelt und geprüft wurde die App an einer FRITZ!Box 7412 mit FRITZ!OS 6.88. Andere Modelle und Versionen sind noch nicht getestet. Bitte zuerst ein unwichtiges Fax schicken. Rückmeldungen gern unter [Issues](https://github.com/xheen908/Fritz-Box-Fax/issues).
+**Beta:** Entwickelt und geprüft wurde die App an einer FRITZ!Box 7412 mit FRITZ!OS 6.88. Andere Modelle und Versionen sind noch nicht getestet. Die Windows-Fassung wurde bisher nur an einer nachgebauten FRITZ!Box durchgespielt. Bitte zuerst ein unwichtiges Fax schicken. Rückmeldungen gern unter [Issues](https://github.com/xheen908/Fritz-Box-Fax/issues).
 
-## Installation
+## Installation auf dem Mac
 
 1. DMG unter [Releases](https://github.com/xheen908/Fritz-Box-Fax/releases) herunterladen und öffnen.
 2. „Fax für FRITZ!Box“ auf den Ordner „Applications“ (Programme) ziehen.
@@ -37,6 +39,20 @@ Wer sichergehen will, vergleicht vorher die Prüfsumme mit der Angabe beim Relea
 shasum -a 256 ~/Downloads/Fax-fuer-FRITZBox-*.dmg
 ```
 
+## Installation unter Windows
+
+1. `Fax-fuer-FRITZBox-…-Setup.exe` unter [Releases](https://github.com/xheen908/Fritz-Box-Fax/releases) herunterladen und öffnen.
+2. Windows zeigt „Der Computer wurde durch Windows geschützt“, denn das Programm ist noch nicht digital signiert. Auf **Weitere Informationen** und dann auf **Trotzdem ausführen** klicken.
+3. Dem Installer folgen. Administratorrechte sind nicht nötig. Danach steht die App im Startmenü und auf dem Desktop.
+
+Prüfsumme in der PowerShell anzeigen:
+
+```powershell
+Get-FileHash "$env:USERPROFILE\Downloads\Fax-fuer-FRITZBox-1.7-Setup.exe"
+```
+
+## Einrichtung
+
 Beim ersten Start führt ein Assistent durch die Einrichtung: FRITZ!Box suchen, anmelden, Absender festlegen.
 
 ## Bestätigung am Gerät
@@ -47,13 +63,15 @@ Die FRITZ!Box kann vor jedem Fax eine Bestätigung verlangen, zum Beispiel einen
 
 - Die App spricht nur mit der FRITZ!Box im eigenen Netz. Adressen im Internet lehnt sie ab.
 - Keine Werbung, keine Statistik, kein Konto.
-- Das Passwort wird nur auf Wunsch gespeichert, und zwar im Schlüsselbund des Macs.
-- Kontakte werden nur gelesen und bleiben auf dem Mac.
-- Protokoll und Sendeberichte liegen in `~/Library/Application Support/Fax`. Die Sendeberichte enthalten die gesendeten Seiten.
+- Das Passwort wird nur auf Wunsch gespeichert, und zwar im Schlüsselbund des Macs oder unter Windows verschlüsselt für das eigene Benutzerkonto.
+- Kontakte bleiben auf dem Rechner. Die Kontakte-App des Macs wird nur gelesen.
+- Protokoll und Sendeberichte liegen am Mac in `~/Library/Application Support/Fax`, unter Windows in `%LOCALAPPDATA%\Fax fuer FRITZBox`. Die Sendeberichte enthalten die gesendeten Seiten.
 
 ## Deinstallieren
 
-Die App in den Papierkorb legen. Wer auch Protokoll, Sendeberichte und Einstellungen löschen will, entfernt den Ordner `~/Library/Application Support/Fax`.
+**Mac:** Die App in den Papierkorb legen. Wer auch Protokoll, Sendeberichte und Einstellungen löschen will, entfernt den Ordner `~/Library/Application Support/Fax`.
+
+**Windows:** *Einstellungen > Apps > Installierte Apps*. Auf Wunsch werden dabei auch Protokoll, Sendeberichte, Kontakte und das gespeicherte Passwort gelöscht.
 
 ## Hinweis
 
